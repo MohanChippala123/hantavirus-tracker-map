@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hantavirus Tracker Map</title>
+    <meta
+      name="description"
+      content="A source-labeled public tracker for U.S. hantavirus surveillance and the 2026 Andes virus cruise-ship outbreak."
+    />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Public health tracker</p>
+        <h1>Hantavirus tracker map</h1>
+        <p class="dek">
+          U.S. surveillance context and current Andes-virus outbreak status, with source notes kept
+          visible for readers.
+        </p>
+      </div>
+      <div class="status-panel" aria-label="Current status summary">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong>U.S. public risk: extremely low</strong>
+          <span>CDC current situation, May 8, 2026</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <nav class="app-tabs" aria-label="Tracker sections">
+        <button class="active" type="button" data-view="tracker">Tracker</button>
+        <button type="button" data-view="settings">Settings</button>
+      </nav>
+
+      <section class="view active" id="trackerView" data-view-panel="tracker">
+      <section class="summary-grid" aria-label="Key numbers">
+        <article>
+          <span>U.S. cumulative cases</span>
+          <strong>890</strong>
+          <p>Laboratory-confirmed hantavirus disease cases reported since surveillance began.</p>
+        </article>
+        <article>
+          <span>Coverage period</span>
+          <strong>1993-2023</strong>
+          <p>CDC surveillance summary by state, updated April 23, 2026.</p>
+        </article>
+        <article>
+          <span>West of Mississippi</span>
+          <strong>94%</strong>
+          <p>Share of U.S. hantavirus infections reported by CDC in western states.</p>
+        </article>
+        <article>
+          <span>Current U.S. outbreak cases</span>
+          <strong>0</strong>
+          <p>No U.S. cases reported from the 2026 Andes-virus cruise outbreak.</p>
+        </article>
+      </section>
+
+      <section class="feature-band" aria-label="Tracker highlights">
+        <div>
+          <span class="mini-label">Current signal</span>
+          <h2>Rare disease, visible context</h2>
+          <p>
+            The map separates long-term U.S. surveillance patterns from the current Andes-virus
+            cruise-ship response so readers do not confuse historic geographic risk with live
+            outbreak spread.
+          </p>
+        </div>
+        <div class="signal-stack" aria-label="Status details">
+          <span>CDC current page checked: May 8, 2026</span>
+          <span>Dataset layer: U.S. states plus Atlantic outbreak notes</span>
+          <span>Hosting mode: static, no API key, no visitor tracking</span>
+        </div>
+      </section>
+
+      <section class="map-shell" aria-label="Interactive map">
+        <div class="toolbar">
+          <div class="segmented" role="tablist" aria-label="Map layer">
+            <button class="active" type="button" data-layer="states">U.S. states</button>
+            <button type="button" data-layer="outbreak">Current outbreak</button>
+            <button type="button" data-layer="both">Both</button>
+          </div>
+          <label class="search-label" for="stateSearch">Find state</label>
+          <input id="stateSearch" type="search" placeholder="Search state" autocomplete="off" />
+        </div>
+        <div id="map" aria-label="Hantavirus map"></div>
+        <div class="legend" aria-label="Map legend">
+          <span><i class="swatch low"></i> 1-5 recent cases</span>
+          <span><i class="swatch mid"></i> 6-15 recent cases</span>
+          <span><i class="swatch high"></i> 16+ recent cases</span>
+          <span><i class="swatch outbreak"></i> Current outbreak note</span>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Latest situation</h2>
+            <span>Updated from CDC May 8, 2026</span>
+          </div>
+          <p>
+            CDC is responding to a deadly Andes-virus outbreak associated with a cruise ship in the
+            Atlantic Ocean. CDC says there are currently no U.S. cases from this outbreak and that
+            routine travel can continue as normal.
+          </p>
+          <p>
+            Most hantavirus infections are linked to contact with infected rodents or their urine,
+            droppings, or saliva. Andes virus is unusual because person-to-person transmission can
+            occur, usually through close contact with a symptomatic person.
+          </p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>State snapshot</h2>
+            <span>Recent NNDSS-derived counts</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th>2020-2025 cases</th>
+                  <th>2025</th>
+                </tr>
+              </thead>
+              <tbody id="stateRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="source-strip" aria-label="Sources and publishing notes">
+        <div>
+          <h2>Sources</h2>
+          <p>
+            CDC Hantavirus current situation; CDC reported cases of hantavirus disease; CDC case
+            definition and reporting page; recent state counts compiled from NNDSS annual and weekly
+            table references. Review state counts before publication if you need a legal, clinical,
+            or official public-health release.
+          </p>
+        </div>
+        <div>
+          <h2>Publish note</h2>
+          <p>
+            This page is static and does not collect visitor data. Refresh the embedded data whenever
+            CDC or state health departments publish new surveillance updates.
+          </p>
+        </div>
+      </section>
+      </section>
+
+      <section class="view settings-view" id="settingsView" data-view-panel="settings" hidden>
+        <div class="settings-hero">
+          <div>
+            <p class="eyebrow">Display settings</p>
+            <h2>Choose how the tracker feels</h2>
+            <p>
+              Theme changes are saved in this browser and also update the map tile style, so the
+              page feels intentional in both daytime and night-mode embeds.
+            </p>
+          </div>
+          <div class="theme-card" aria-label="Theme controls">
+            <span class="mini-label">Theme</span>
+            <div class="theme-options">
+              <label>
+                <input type="radio" name="theme" value="light" />
+                <span>Light</span>
+              </label>
+              <label>
+                <input type="radio" name="theme" value="dark" />
+                <span>Dark</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <section class="settings-grid" aria-label="Publishing checklist">
+          <article>
+            <span class="mini-label">Publish</span>
+            <h3>Static host ready</h3>
+            <p>Upload the four files in this folder or push the new GitHub repo.</p>
+          </article>
+          <article>
+            <span class="mini-label">Data</span>
+            <h3>Source-labeled</h3>
+            <p>CDC source links stay visible, with a review caveat for official use.</p>
+          </article>
+          <article>
+            <span class="mini-label">Privacy</span>
+            <h3>No tracking code</h3>
+            <p>The page loads map tiles and libraries but does not collect visitor data.</p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Informational tracker only. It is not medical advice. If you think you were exposed and have
+        symptoms, contact a clinician or local health department.
+      </p>
+    </footer>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
